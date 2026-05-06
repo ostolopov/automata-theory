@@ -5,7 +5,6 @@
 
 #include <string>
 
-/** Разбор РВ и построение НКА по Томпсону (ε-переходы, далее — существующий конвейер НКА→ДКА). */
 namespace RegexCompiler {
 
 /**
@@ -13,7 +12,13 @@ namespace RegexCompiler {
  * Литералы — любые символы, кроме метасимволов; экранирование через \ для | * + ? ( ) \.
  * Пустая строка — язык {ε}.
  */
-bool compile(const std::string& regex, Automaton& out, std::string& error_message);
+bool compile_thompson(const std::string& regex, Automaton& out, std::string& error_message);
+
+// Построение позиционного автомата (НКА без ε-переходов) по алгоритму Глушкова.
+bool compile_glushkov(const std::string& regex, Automaton& out, std::string& error_message);
+
+ // Построение ДКА напрямую по регулярному выражению по алгоритму МакНотона-Ямады.
+bool compile_mcnaughton_yamada(const std::string& regex, Automaton& out, std::string& error_message);
 
 }  // namespace RegexCompiler
 
